@@ -1,0 +1,100 @@
+[gd_scene format=3 uid="uid://b8ngm8d0rxiq1"]
+
+[ext_resource type="Script" uid="uid://6ocnyamktuo6" path="res://momentum.gd" id="1_mom"]
+[ext_resource type="Script" path="res://camara_rig.gd" id="2_cam"]
+[ext_resource type="PackedScene" path="res://modelos/sprout/sprout.glb" id="3_sprout"]
+[ext_resource type="Script" path="res://animacion_procedural.gd" id="4_anim"]
+[ext_resource type="Texture2D" path="res://modelos/bola/bola_azul.png" id="5_bola"]
+[ext_resource type="Script" path="res://animacion_esqueleto.gd" id="6_esq"]
+[ext_resource type="Script" path="res://sprout_cara.gd" id="7_cara"]
+[ext_resource type="Script" path="res://sprout_fisicas.gd" id="8_fis"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_p"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="SphereMesh" id="SphereMesh_b"]
+radius = 0.5
+height = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_Bola"]
+albedo_texture = ExtResource("5_bola")
+roughness = 0.45
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_c"]
+radius = 0.3
+
+[node name="Personaje" type="CharacterBody3D"]
+script = ExtResource("1_mom")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_p")
+
+[node name="Modelo" type="Node3D" parent="."]
+
+[node name="Pivote" type="Node3D" parent="Modelo"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+script = ExtResource("4_anim")
+nodo_modelo = NodePath("Sprout")
+rebote_paso = 0.0
+vaiven_paso = 0.0
+
+[node name="Sprout" parent="Modelo/Pivote" instance=ExtResource("3_sprout")]
+transform = Transform3D(-1.55, 0, 0, 0, 1.55, 0, 0, 0, -1.55, 0, -0.9, 0)
+script = ExtResource("7_cara")
+
+[node name="Fisicas" type="Node" parent="Modelo/Pivote/Sprout"]
+script = ExtResource("8_fis")
+
+[node name="Bola" type="MeshInstance3D" parent="Modelo/Pivote"]
+visible = false
+material_override = SubResource("Mat_Bola")
+mesh = SubResource("SphereMesh_b")
+
+[node name="AnimacionEsqueleto" type="Node" parent="Modelo/Pivote"]
+script = ExtResource("6_esq")
+huesos = {
+"brazo_d": "RightUpperArm",
+"brazo_i": "LeftUpperArm",
+"cabeza": "Head",
+"cadera": "Hips",
+"punta_d": "RightToes",
+"punta_i": "LeftToes",
+"codo_d": "RightLowerArm",
+"codo_i": "LeftLowerArm",
+"columna": "Spine",
+"muslo_d": "RightUpperLeg",
+"muslo_i": "LeftUpperLeg",
+"pecho": "Chest",
+"pie_d": "RightFoot",
+"pie_i": "LeftFoot",
+"rodilla_d": "RightLowerLeg",
+"rodilla_i": "LeftLowerLeg"
+}
+
+[node name="CamaraRig" type="Node3D" parent="."]
+top_level = true
+script = ExtResource("2_cam")
+
+[node name="Pitch" type="Node3D" parent="CamaraRig"]
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CamaraRig/Pitch"]
+shape = SubResource("SphereShape3D_c")
+spring_length = 7.0
+margin = 0.1
+
+[node name="Camera3D" type="Camera3D" parent="CamaraRig/Pitch/SpringArm3D"]
+current = true
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Etiqueta" type="Label" parent="HUD"]
+offset_left = 24.0
+offset_top = 130.0
+offset_right = 270.0
+offset_bottom = 205.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 20
+text = "Estado"

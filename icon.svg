@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- Icono de Sprout: pata de rana apuntando hacia arriba, como un brote que sale de la tierra -->
+  <defs>
+    <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9fe0ff"/>
+      <stop offset="1" stop-color="#3f9be0"/>
+    </linearGradient>
+    <linearGradient id="tallo" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2f9a45"/>
+      <stop offset="0.45" stop-color="#5ccf5c"/>
+      <stop offset="1" stop-color="#2f9a45"/>
+    </linearGradient>
+    <radialGradient id="yema" cx="0.38" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#d9ff9e"/>
+      <stop offset="0.55" stop-color="#8ee05a"/>
+      <stop offset="1" stop-color="#4fb043"/>
+    </radialGradient>
+    <linearGradient id="membrana" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b8f08a"/>
+      <stop offset="1" stop-color="#78d063"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fondo -->
+  <rect x="6" y="6" width="244" height="244" rx="54" fill="url(#cielo)" stroke="#1d5f8f" stroke-width="6"/>
+  <ellipse cx="78" cy="58" rx="40" ry="14" fill="#ffffff" opacity="0.35"/>
+
+  <!-- Tierra -->
+  <path d="M38 236 Q48 196 128 194 Q208 196 218 236 Z" fill="#8a5632" stroke="#4e2d16" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M70 210 Q128 200 186 210" fill="none" stroke="#b07a4e" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Tallo / pierna -->
+  <path d="M128 202 C124 178 134 162 128 136" fill="none" stroke="#1f5e2a" stroke-width="30" stroke-linecap="round"/>
+  <path d="M128 202 C124 178 134 162 128 136" fill="none" stroke="url(#tallo)" stroke-width="18" stroke-linecap="round"/>
+
+  <!-- Membrana entre los dedos -->
+  <path d="M128 142 L62 80 Q100 104 128 58 Q156 104 194 80 Z" fill="url(#membrana)" stroke="#1f5e2a" stroke-width="7" stroke-linejoin="round"/>
+
+  <!-- Dedos (contorno y relleno) -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M128 140 Q92 118 64 80" stroke="#1f5e2a" stroke-width="26"/>
+    <path d="M128 140 L128 56" stroke="#1f5e2a" stroke-width="26"/>
+    <path d="M128 140 Q164 118 192 80" stroke="#1f5e2a" stroke-width="26"/>
+    <path d="M128 140 Q92 118 64 80" stroke="#4fbf4f" stroke-width="14"/>
+    <path d="M128 140 L128 56" stroke="#4fbf4f" stroke-width="14"/>
+    <path d="M128 140 Q164 118 192 80" stroke="#4fbf4f" stroke-width="14"/>
+  </g>
+
+  <!-- Palma -->
+  <ellipse cx="128" cy="140" rx="22" ry="18" fill="#4fbf4f" stroke="#1f5e2a" stroke-width="7"/>
+
+  <!-- Yemas de los dedos (como brotes) -->
+  <g stroke="#1f5e2a" stroke-width="7">
+    <circle cx="62" cy="76" r="19" fill="url(#yema)"/>
+    <circle cx="128" cy="48" r="21" fill="url(#yema)"/>
+    <circle cx="194" cy="76" r="19" fill="url(#yema)"/>
+  </g>
+  <g fill="#ffffff" opacity="0.75">
+    <ellipse cx="55" cy="69" rx="6" ry="4"/>
+    <ellipse cx="120" cy="40" rx="7" ry="4.5"/>
+    <ellipse cx="187" cy="69" rx="6" ry="4"/>
+  </g>
+</svg>
